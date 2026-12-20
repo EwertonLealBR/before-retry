@@ -24,6 +24,19 @@ def sample():
     return {"version": 1, "plans": data["plans"][:1], "observations": data["observations"][:1]}
 
 
+class SkillFile(unittest.TestCase):
+    def test_skill_starts_with_a_plain_utf8_fence_and_uses_lf(self):
+        raw = Path(__file__).with_name("SKILL.md").read_bytes()
+        self.assertTrue(raw.startswith(b"---\n"))
+        self.assertNotIn(b"\r", raw)
+        front, fence, body = raw.decode("utf-8")[4:].partition("\n---\n")
+        self.assertTrue(fence)
+        self.assertIn("name: before-retry", front.splitlines())
+        self.assertTrue(any(line.startswith("description: ") and line[13:].strip()
+                            for line in front.splitlines()))
+        self.assertTrue(body.strip())
+
+
 class Reconciliation(unittest.TestCase):
     def setUp(self):
         self.data = sample()
