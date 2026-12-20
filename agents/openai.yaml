@@ -1,0 +1,4 @@
+interface:
+  display_name: "Before Retry"
+  short_description: "Reconcile interrupted actions before retrying them"
+  default_prompt: "Use $before-retry to check which actions already reached the destination and what still needs verification."
