@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try Before Retry with five fictional actions. Check what happened after a timeout before asking an agent to submit again.">
+<meta name="referrer" content="no-referrer">
+<title>Did it go through? · Before Retry</title>
+<link rel="icon" href="data:,">
+<link rel="preload" as="font" href="newsreader-latin.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="demo.css">
+<script defer src="demo.js"></script>
+</head>
+<body>
+<header>
+  <a href="https://github.com/EwertonLealBR/before-retry" class="brand">
+    <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 5h17l5 5v17H5zM10 16l4 4 8-9"/></svg>
+    Before Retry
+  </a>
+  <nav aria-label="Language"><button id="lang" type="button" lang="pt-BR">Português</button>
+    <a href="https://github.com/EwertonLealBR/before-retry">GitHub
+    <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+  </nav>
+</header>
+<main>
+  <h1 id="headline">Did it go through?</h1>
+  <p id="intro">The connection dropped. Change the evidence to see what your agent should check before trying again.</p>
+  <noscript>This interactive example requires JavaScript. You can also run <code>python before_retry.py --demo</code> locally.</noscript>
+  <div class="sheet" id="lab" hidden>
+    <form id="controls">
+      <div class="line"><h2 id="scenario">Example</h2><button id="reset" type="button">Reset</button></div>
+      <label for="action" id="lAction">Interrupted action</label>
+      <select id="action"></select>
+      <label for="evidence" id="lEvidence">Evidence</label>
+      <select id="evidence"></select>
+      <div class="pair">
+        <div><label for="target" id="lTarget">Destination</label><select id="target"></select></div>
+        <div><label for="age" id="lAge">Checked</label><select id="age"></select></div>
+      </div>
+    </form>
+    <section id="decision" aria-labelledby="verdict" aria-live="polite" aria-atomic="true">
+      <div class="line"><span id="status"></span><code id="ref"></code></div>
+      <h2 id="verdict"></h2>
+      <p id="advice"></p>
+      <dl>
+        <div><dt id="lPlan">Expected</dt><dd id="scope"></dd></div>
+        <div><dt id="lActual">Observed</dt><dd id="observed"></dd></div>
+      </dl>
+    </section>
+  </div>
+  <div class="after">
+    <p id="privacy">Fictional data. This demo never contacts your accounts.</p>
+    <a class="install" id="install" href="https://github.com/EwertonLealBR/before-retry#add-the-skill-to-one-project"><span id="get">Get the skill</span>
+      <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+    </a>
+  </div>
+</main>
+<footer>
+  <span id="tag">An open-source skill for Codex and Claude Code</span>
+  <a id="code" href="https://github.com/EwertonLealBR/before-retry/blob/main/before_retry.py">Read the Python helper</a>
+</footer>
+</body>
+</html>
